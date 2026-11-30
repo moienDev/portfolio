@@ -11,6 +11,7 @@ const LikeButton = () => {
 
   useEffect(() => {
     setIsClient(true);
+    if (!db) return;
 
     const storedIsLiked = localStorage.getItem("websiteIsLiked");
     if (storedIsLiked) {
@@ -34,6 +35,7 @@ const LikeButton = () => {
   }, []);
 
   const handleLike = async () => {
+    if (!db) return;
     if (isProcessing || isLiked) return;
 
     // Optimistic Update
@@ -63,7 +65,7 @@ const LikeButton = () => {
     }
   };
 
-  if (!isClient) return null;
+  if (!isClient || !db) return null;
 
   const borderColorClass = isLiked
     ? "border-[var(--sec)]"

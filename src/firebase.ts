@@ -10,5 +10,7 @@ const firebaseConfig = {
   appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
+const hasConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+const app = hasConfig ? initializeApp(firebaseConfig) : null;
+export const db = app ? getFirestore(app) : null;
