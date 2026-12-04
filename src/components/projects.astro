@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import controlPlane from "@/assets/projects/control-plane.jpg";
-import projectTwo from "@/assets/projects/project-two.webp";
+import projectTwo from "@/assets/projects/project-two.jpg";
 
 interface Project {
   title: string;
@@ -14,18 +14,18 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Project One",
+    title: "moiron",
     image: controlPlane,
-    link: "https://github.com/moienDev/wear-faces",
-    preview: "https://github.com/moienDev/wear-faces",
-    status: "Deployed",
+    link: "https://github.com/moienDev/moiron",
+    preview: "https://github.com/moienDev/moiron",
+    status: "On Development",
   },
   {
-    title: "Project Two",
+    title: "webinsight-pro",
     image: projectTwo,
-    link: "https://github.com",
+    link: "https://github.com/moienDev/webinsight-pro",
     preview: "#!",
-    status: "On Development",
+    status: "Deployed",
   },
 ];
 ---
