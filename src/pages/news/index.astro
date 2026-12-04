@@ -1,0 +1,102 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+import {
+  getPublishedNews,
+  getComingSoonNews,
+  formatNewsDate,
+  newsPath,
+} from "@/lib/news";
+
+const published = await getPublishedNews();
+const comingSoon = await getComingSoonNews();
+---
+
+<Layout title="News & Articles">
+  <Nav />
+  <main class="max-w-5xl mx-auto pt-32 pb-16 text-[var(--white)]">
+    <header class="mb-12">
+      <h1 class="text-lg text-[var(--sec)] mb-2">Writing</h1>
+      <p class="text-4xl md:text-5xl font-medium">News &amp; Articles</p>
+      <p class="mt-4 text-[var(--white-icon)] max-w-2xl leading-relaxed">
+        Notes on building AI products, agentic workflows, and the engineering
+        behind them.
+      </p>
+    </header>
+
+    {
+      comingSoon.length > 0 && (
+        <section class="mb-12">
+          <h2 class="text-sm uppercase tracking-widest text-[var(--white-icon)] mb-4">
+            Coming soon
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {comingSoon.map((entry) => (
+              <div class="rounded-2xl border border-[#ffffff10] bg-[#1414149c] p-6 opacity-80">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <time
+                    datetime={entry.data.pubDate.toISOString()}
+                    class="text-sm text-[var(--white-icon)]"
+                  >
+                    {formatNewsDate(entry.data.pubDate)}
+                  </time>
+                  <span class="text-xs text-[var(--sec)] border border-[var(--sec)] rounded-full px-3 py-1">
+                    Coming soon
+                  </span>
+                </div>
+                <h3 class="text-xl font-semibold">{entry.data.title}</h3>
+                <p class="mt-2 text-sm text-[var(--white-icon)] leading-relaxed">
+                  {entry.data.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      published.length > 0 ? (
+        <div class="flex flex-col divide-y divide-[#ffffff10] border-t border-[#ffffff10]">
+          {published.map((entry) => (
+            <a
+              href={newsPath(entry)}
+              class="group py-8 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8"
+            >
+              <time
+                datetime={entry.data.pubDate.toISOString()}
+                class="shrink-0 text-sm text-[var(--white-icon)] md:w-28"
+              >
+                {formatNewsDate(entry.data.pubDate)}
+              </time>
+              <div class="flex-grow">
+                <h3 class="text-2xl md:text-3xl font-semibold group-hover:text-[var(--sec)] transition-colors duration-300">
+                  {entry.data.title}
+                </h3>
+                <p class="mt-2 text-[var(--white-icon)] leading-relaxed">
+                  {entry.data.description}
+                </p>
+                {entry.data.tags.length > 0 && (
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    {entry.data.tags.map((tag) => (
+                      <span class="text-xs text-[var(--white-icon)] border border-[var(--white-icon-tr)] rounded-full px-3 py-1 bg-[#1414149c]">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <span class="shrink-0 text-sm text-[var(--white-icon)] group-hover:text-white transition-colors duration-300 md:self-center">
+                Read &rarr;
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="text-[var(--white-icon)]">No articles published yet.</p>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>

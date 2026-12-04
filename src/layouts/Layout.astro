@@ -1,9 +1,13 @@
 ---
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Moien Technical Manager with 8+ years of experience in software development and 6 years leading product initiatives. In recent years, I've focused on AI-powered products, exploring how agentic workflows can help teams work more efficiently and solve complex problems.",
+} = Astro.props;
 const siteUrl = "https://moiendev.github.io/portfolio/";
 const baseUrl = import.meta.env.BASE_URL;
 import "@fontsource-variable/montserrat";
@@ -14,10 +18,7 @@ import "@fontsource-variable/montserrat";
   <head>
     <meta charset="UTF-8" />
     <title>{title} | Portfolio</title>
-    <meta
-      name="description"
-      content=" Moien Technical Manager with 8+ years of experience in software development and 6 years leading product initiatives. In recent years, I've focused on AI-powered products, exploring how agentic workflows can help teams work more efficiently and solve complex problems."
-    />
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href={`${baseUrl}/favicon.png`} />
     <link rel="canonical" href={siteUrl} />
@@ -28,7 +29,7 @@ import "@fontsource-variable/montserrat";
     />
     <meta
       property="og:description"
-      content="Portfolio of Moien Abedini, Technical Product Manager and Engineer manager specializing in Building AI & agentic workflow products."
+      content={description}
     />
     <meta
       property="og:image"

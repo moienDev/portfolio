@@ -1,0 +1,69 @@
+---
+import {
+  getPublishedNews,
+  formatNewsDate,
+  newsPath,
+  withBase,
+} from "@/lib/news";
+
+const allNews = await getPublishedNews();
+const latest = allNews.slice(0, 3);
+---
+
+{
+  latest.length > 0 && (
+    <section
+      id="news"
+      class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+    >
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Writing</h2>
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <h3 class="text-4xl md:text-5xl font-medium">News &amp; Articles</h3>
+          <a
+            href={withBase("/news")}
+            class="text-sm text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] px-4 py-2 rounded-full bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          >
+            All articles
+          </a>
+        </div>
+
+        <div class="flex flex-col divide-y divide-[#ffffff10] border-t border-[#ffffff10]">
+          {latest.map((entry) => (
+            <a
+              href={newsPath(entry)}
+              class="group py-6 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8"
+            >
+              <time
+                datetime={entry.data.pubDate.toISOString()}
+                class="shrink-0 text-sm text-[var(--white-icon)] md:w-28"
+              >
+                {formatNewsDate(entry.data.pubDate)}
+              </time>
+              <div class="flex-grow">
+                <h4 class="text-xl md:text-2xl font-semibold group-hover:text-[var(--sec)] transition-colors duration-300">
+                  {entry.data.title}
+                </h4>
+                <p class="mt-2 text-sm text-[var(--white-icon)] leading-relaxed">
+                  {entry.data.description}
+                </p>
+                {entry.data.tags.length > 0 && (
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    {entry.data.tags.map((tag) => (
+                      <span class="text-xs text-[var(--white-icon)] border border-[var(--white-icon-tr)] rounded-full px-3 py-1 bg-[#1414149c]">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <span class="shrink-0 text-sm text-[var(--white-icon)] group-hover:text-white transition-colors duration-300 md:self-center">
+                Read &rarr;
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

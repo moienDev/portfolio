@@ -1,18 +1,28 @@
-import rss from '@astrojs/rss';
+import rss from "@astrojs/rss";
+import { getCollection } from "astro:content";
 
-export function GET(context) {
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+export async function GET(context) {
+  const now = new Date();
+  const posts = (await getCollection("news"))
+    .filter(
+      (entry) => !entry.data.draft && entry.data.pubDate.getTime() <= now.getTime()
+    )
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
   return rss({
-    // `<title>` field in output xml
-    title: 'Buzz’s Blog',
-    // `<description>` field in output xml
-    description: 'A humble Astronaut’s guide to the stars',
-    // Pull in your project "site" from the endpoint context
-    // https://docs.astro.build/en/reference/api-reference/#site
+    title: "Moien Abedini — News & Articles",
+    description:
+      "Notes on building AI products, agentic workflows, and the engineering behind them.",
     site: context.site,
-    // Array of `<item>`s in output xml
-    // See "Generating items" section for examples using content collections and glob imports
-    items: [],
-    // (optional) inject custom xml
+    items: posts.map((entry) => ({
+      title: entry.data.title,
+      description: entry.data.description,
+      pubDate: entry.data.pubDate,
+      link: `${base}/news/${entry.id}/`,
+      categories: entry.data.tags,
+    })),
     customData: `<language>en-us</language>`,
   });
 }
