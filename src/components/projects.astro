@@ -1,8 +1,12 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import controlPlane from "@/assets/projects/control-plane.jpg";
+import projectTwo from "@/assets/projects/project-two.webp";
 
 interface Project {
   title: string;
-  image: string;
+  image: ImageMetadata;
   link: string;
   preview: string;
   status: string;
@@ -11,14 +15,14 @@ interface Project {
 const projects: Project[] = [
   {
     title: "Project One",
-    image: "../res/control-plane.jpg",
+    image: controlPlane,
     link: "https://github.com/moienDev/wear-faces",
     preview: "https://github.com/moienDev/wear-faces",
     status: "Deployed",
   },
   {
     title: "Project Two",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Two",
+    image: projectTwo,
     link: "https://github.com",
     preview: "#!",
     status: "On Development",
@@ -45,9 +49,11 @@ const projects: Project[] = [
               class="block"
             >
               <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
