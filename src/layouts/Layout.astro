@@ -8,8 +8,12 @@ const {
   title,
   description = "Moien Technical Manager with 8+ years of experience in software development and 6 years leading product initiatives. In recent years, I've focused on AI-powered products, exploring how agentic workflows can help teams work more efficiently and solve complex problems.",
 } = Astro.props;
-const siteUrl = "https://moiendev.github.io/portfolio/";
 const baseUrl = import.meta.env.BASE_URL;
+const siteHref = (Astro.site ?? new URL("https://moiendev.github.io")).href.replace(
+  /\/$/,
+  ""
+);
+const siteUrl = `${siteHref}${baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`}`;
 import "@fontsource-variable/montserrat";
 ---
 

@@ -154,6 +154,29 @@ GitHub Pages. Repo secrets for the `PUBLIC_FIREBASE_*` values are required.
 > GitHub may delay scheduled runs by a few minutes and disables schedules after
 > 60 days of repository inactivity; a commit or manual dispatch re-enables them.
 
+## Deploying to a custom root domain
+
+`astro.config.mjs` reads two environment variables so the same codebase can be
+built for different hosts:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `BASE_PATH` | `/portfolio` | URL base path for links and assets |
+| `SITE_URL` | `https://moiendev.github.io` | Origin used for canonical, OG tags, and RSS |
+
+GitHub Pages uses the defaults (published under `/portfolio`). If a domain
+serves the site at its **root** — for example
+`https://portfolio.go.altare.global/` — build with:
+
+```bash
+BASE_PATH=/ SITE_URL=https://portfolio.go.altare.global pnpm build
+```
+
+Then upload the **contents** of `dist/` to that domain's document root so
+`index.html` sits at `/` and `_astro/`, `news/`, `svg/` sit beside it. Do not
+nest them under a `dist/` or `portfolio/` folder, or the site will 404 to the
+homepage on every subpage and asset.
+
 ## Notes
 
 - The site is published under the `/portfolio` base path

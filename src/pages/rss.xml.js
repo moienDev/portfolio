@@ -15,7 +15,7 @@ export async function GET(context) {
     title: "Moien Abedini — News & Articles",
     description:
       "Notes on building AI products, agentic workflows, and the engineering behind them.",
-    site: context.site,
+    site: new URL(`${base}/`, context.site),
     items: posts.map((entry) => ({
       title: entry.data.title,
       description: entry.data.description,
