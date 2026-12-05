@@ -29,7 +29,7 @@ pnpm dev        # http://localhost:4321  (hot reload / rebuild on save)
 | Command | Description |
 | --- | --- |
 | `pnpm dev` / `pnpm start` | Dev server with HMR. Use this while editing. |
-| `pnpm build` | Type-check (`astro check`) + build static output to `dist/`. |
+| `pnpm build` | Type-check (`astro check`) + build to `dist/`, then mirror into `dist/portfolio/`. |
 | `pnpm preview` | Serve the **last build** from `dist/`. Does **not** watch files. |
 | `pnpm astro` | Run the Astro CLI directly. |
 
@@ -55,6 +55,7 @@ src/
     rss.xml.js            # RSS feed
   React/                  # client islands (glitch, skills, like button)
 public/                   # static files (favicon, og image, svg icons)
+scripts/nest-dist.mjs     # mirrors build into dist/portfolio/ for root hosts
 .github/workflows/        # GitHub Pages deploy
 ```
 
@@ -156,26 +157,36 @@ GitHub Pages. Repo secrets for the `PUBLIC_FIREBASE_*` values are required.
 
 ## Deploying to a custom root domain
 
-`astro.config.mjs` reads two environment variables so the same codebase can be
-built for different hosts:
+Some hosts serve the build output at the domain **root** instead of under
+`/portfolio` (for example `https://portfolio.go.altare.global/`). Two supported
+approaches:
+
+### Option A — Nested copy (default build, no host changes)
+
+`pnpm build` keeps the normal `/portfolio` build and also mirrors it into
+`dist/portfolio/` (see `scripts/nest-dist.mjs`). A host that serves `dist/` at
+its root will then resolve every `/portfolio/...` link and asset, while `/`
+still serves the homepage. No extra flags or host configuration are needed —
+this is what the default `dist/` already contains.
+
+### Option B — Root-based build
+
+If you prefer clean root URLs (`/news` instead of `/portfolio/news`), build with
+the environment variables and deploy that output instead:
+
+```bash
+BASE_PATH=/ SITE_URL=https://portfolio.go.altare.global pnpm build
+```
+
+`astro.config.mjs` reads these:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `BASE_PATH` | `/portfolio` | URL base path for links and assets |
 | `SITE_URL` | `https://moiendev.github.io` | Origin used for canonical, OG tags, and RSS |
 
-GitHub Pages uses the defaults (published under `/portfolio`). If a domain
-serves the site at its **root** — for example
-`https://portfolio.go.altare.global/` — build with:
-
-```bash
-BASE_PATH=/ SITE_URL=https://portfolio.go.altare.global pnpm build
-```
-
-Then upload the **contents** of `dist/` to that domain's document root so
-`index.html` sits at `/` and `_astro/`, `news/`, `svg/` sit beside it. Do not
-nest them under a `dist/` or `portfolio/` folder, or the site will 404 to the
-homepage on every subpage and asset.
+GitHub Pages uses the defaults (published under `/portfolio`) and works with
+either approach.
 
 ## Notes
 
