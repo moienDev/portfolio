@@ -155,44 +155,45 @@ GitHub Pages. Repo secrets for the `PUBLIC_FIREBASE_*` values are required.
 > GitHub may delay scheduled runs by a few minutes and disables schedules after
 > 60 days of repository inactivity; a commit or manual dispatch re-enables them.
 
-## Deploying to a custom root domain
+## Deploying to two hosts
 
-Some hosts serve the build output at the domain **root** instead of under
-`/portfolio` (for example `https://portfolio.go.altare.global/`). Two supported
-approaches:
+The same repo builds for two targets:
 
-### Option A — Nested copy (default build, no host changes)
+- **Altare** (`https://portfolio.go.altare.global/`) — serves `dist/` at the
+  domain root. This is the **default** build (`BASE_PATH=/`,
+  `SITE_URL=https://portfolio.go.altare.global`), so clean root URLs like
+  `/news` and `/rss.xml` work.
+- **GitHub Pages** (`https://moiendev.github.io/portfolio/`) — publishes under
+  `/portfolio`. The deploy workflow passes `BASE_PATH=/portfolio` and
+  `SITE_URL=https://moiendev.github.io` explicitly.
 
-`pnpm build` keeps the normal `/portfolio` build and also mirrors it into
-`dist/portfolio/` (see `scripts/nest-dist.mjs`). A host that serves `dist/` at
-its root will then resolve every `/portfolio/...` link and asset, while `/`
-still serves the homepage. No extra flags or host configuration are needed —
-this is what the default `dist/` already contains.
-
-### Option B — Root-based build
-
-If you prefer clean root URLs (`/news` instead of `/portfolio/news`), build with
-the environment variables and deploy that output instead:
-
-```bash
-BASE_PATH=/ SITE_URL=https://portfolio.go.altare.global pnpm build
-```
-
-`astro.config.mjs` reads these:
+`astro.config.mjs` reads these variables:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `BASE_PATH` | `/portfolio` | URL base path for links and assets |
-| `SITE_URL` | `https://moiendev.github.io` | Origin used for canonical, OG tags, and RSS |
+| `BASE_PATH` | `/` | URL base path for links and assets |
+| `SITE_URL` | `https://portfolio.go.altare.global` | Origin used for canonical, OG tags, and RSS |
 
-GitHub Pages uses the defaults (published under `/portfolio`) and works with
-either approach.
+Build for Altare with no flags:
+
+```bash
+pnpm build
+```
+
+Build for GitHub Pages:
+
+```bash
+BASE_PATH=/portfolio SITE_URL=https://moiendev.github.io pnpm build
+```
+
+> The Altare host serves files at the root and does not resolve directory
+> indexes for extensionless paths, so only the homepage, `/rss.xml`, and static
+> assets are reachable there; `/news` falls back to the homepage. GitHub Pages
+> serves the full multi-page site.
 
 ## Notes
 
-- The site is published under the `/portfolio` base path
-  (`astro.config.mjs`). Internal links use `import.meta.env.BASE_URL` through
-  `withBase()` in `src/lib/news.ts`, so links stay correct in both dev and
-  production.
+- Internal links use `import.meta.env.BASE_URL` (via `withBase()` in
+  `src/lib/news.ts`), so they stay correct in both dev and production.
 - Adding or changing `src/content.config.ts` for the first time may require a
   one-time restart of the dev server; subsequent content edits hot-reload.

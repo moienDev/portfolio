@@ -2,8 +2,8 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwind from "@astrojs/tailwind";
 
-const base = process.env.BASE_PATH ?? "/portfolio";
-const site = process.env.SITE_URL ?? "https://moiendev.github.io";
+const base = process.env.BASE_PATH ?? "/";
+const site = process.env.SITE_URL ?? "https://portfolio.go.altare.global";
 
 export default defineConfig({
   site,
