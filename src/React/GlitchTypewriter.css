@@ -9,6 +9,7 @@
   vertical-align: middle;
 }
 
+
 .glitch::after,
 .glitch::before {
   content: attr(data-text);
