@@ -2,6 +2,7 @@
   display: inline;
 }
 
+
 .glitch {
   position: relative;
   animation: 1s linear infinite alternate-reverse glitch-skew;
